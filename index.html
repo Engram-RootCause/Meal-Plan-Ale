@@ -681,7 +681,7 @@ function render(){applyStatic();days();document.body.dataset.s=cur<0?'start':'';
  /* 4 dec (comentariu Cătălin): doar caloriile de azi, pe același rând cu numele, în dreapta */
  document.getElementById('tot').innerHTML=(who!=='a'?'<div class="tbox tl" style="--x:var(--c)"><b>Cătălin</b><span>'+tc+' kcal</span></div>':'')+(who!=='c'?'<div class="tbox tl" style="--x:var(--a)"><b>Ale</b><span>'+ta+' kcal</span></div>':'');
  if(cur<0)document.getElementById('tot').innerHTML='';
- const ms=document.getElementById('meals');ms.innerHTML=(cur<0?'':'<div class="cof" style="font-size:.85em;opacity:.75;margin:.2em 0 .6em">Dimineața: cafea cu lapte și îndulcitor · 45 kcal fiecare, inclusă în total</div>')+d.meals.map((m,i)=>(who==='a'&&m.only)?'':meal(m,i)).join('')+utensilsHtml(cur)+afterCook(cur);  /* 8 dec: cafeaua rămâne în plan */
+ const ms=document.getElementById('meals');ms.innerHTML=(cur<0?'':'<div class="cof" style="font-size:.85em;opacity:.75;margin:.2em 0 .6em">Dimineața: cafea cu lapte și îndulcitor · 45 kcal, inclusă în total</div>')+d.meals.map((m,i)=>(who==='a'&&m.only)?'':meal(m,i)).join('')+utensilsHtml(cur)+afterCook(cur);  /* 8 dec: cafeaua rămâne în plan */
  ms.querySelectorAll('.mh').forEach(x=>x.onclick=()=>x.parentElement.classList.toggle('open'));ms.querySelectorAll('.stp input').forEach(inp=>inp.onchange=()=>{const li=inp.closest('.stp'),k=li.dataset.k,o=st('cook-'+cur);if(inp.checked)o[k]=who==='c'?'c':who==='a'?'a':'b';else delete o[k];st('cook-'+cur,o);li.classList.toggle('done',inp.checked);const old=li.querySelector('.by');if(old)old.remove();if(inp.checked&&BY[o[k]])li.insertAdjacentHTML('beforeend','<small class="by '+o[k]+'">'+BY[o[k]]+'</small>');});timePhase=-1;applyTime();
  shopView(ni);}
 /* ---------- shopping list: model (numbers) separate from view (HTML); see RULES.md ---------- */
@@ -870,4 +870,26 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayCheck()
 addEventListener('focus',dayCheck);addEventListener('pageshow',dayCheck);
 (function(){let L=null;async function wl(){try{const on=(document.body.dataset.v==='cook'||document.body.dataset.v==='shop')&&!document.hidden&&navigator.wakeLock;if(on&&!L){L=await navigator.wakeLock.request('screen');L.addEventListener('release',()=>{L=null;});}else if(!on&&L){await L.release();L=null;}}catch(e){L=null;}}
 document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click',wl));document.addEventListener('visibilitychange',wl);document.addEventListener('click',wl,{once:true});wl();})();
-</script></body></html>
+</script><div id="a2hs" hidden style="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center">
+<div style="background:var(--card,#fff);color:var(--ink,#1c1c1a);width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:20px 20px 28px;box-shadow:0 -6px 24px rgba(0,0,0,.2);font-size:16px;line-height:1.4">
+<b style="font-size:18px">📲 Pune aplicația pe ecranul telefonului</b>
+<p id="a2t" style="margin:.6em 0 1em"></p>
+<div style="display:flex;gap:10px"><button id="a2ok" style="flex:1;padding:12px;border:0;border-radius:12px;background:var(--c,#2563eb);color:#fff;font-size:16px;font-weight:600">Adaugă</button>
+<button id="a2no" style="flex:1;padding:12px;border:1px solid var(--line,#ddd);border-radius:12px;background:transparent;color:inherit;font-size:16px">Mai târziu</button></div></div></div>
+<script>(function(){try{
+var st=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+var mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var top=window.top===window;
+var snooze=+(localStorage.getItem('ale-a2hs')||0);
+if(st||!mob||!top||Date.now()<snooze)return;
+var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var ev=null,el=document.getElementById('a2hs'),t=document.getElementById('a2t'),ok=document.getElementById('a2ok');
+function show(){t.innerHTML=ev?'O deschizi direct de pe ecran, ca pe o aplicație.':ios?'În Safari apasă <b>Partajează</b> (pătratul cu săgeata în sus), apoi <b>Adaugă pe ecranul principal</b>.':'Apasă meniul <b>⋮</b> din colțul browserului, apoi <b>Adaugă pe ecranul de pornire</b> (sau <b>Instalează aplicația</b>).';ok.textContent=ev?'Adaugă':'Am înțeles';el.hidden=false;}
+function hide(d){el.hidden=true;try{localStorage.setItem('ale-a2hs',String(Date.now()+d*864e5));}catch(e){}}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;if(!el.hidden)show();});
+window.addEventListener('appinstalled',function(){hide(3650);});
+ok.onclick=function(){if(ev){ev.prompt();ev.userChoice.then(function(c){hide(c.outcome==='accepted'?3650:3);});}else hide(3);};
+document.getElementById('a2no').onclick=function(){hide(3);};
+setTimeout(show,1500);
+}catch(e){}})();</script>
+</body></html>
