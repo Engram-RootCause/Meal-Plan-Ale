@@ -60,7 +60,7 @@ rep("document.querySelectorAll('#whom button').forEach(b=>b.onclick=()=>{who=b.d
 rep('</style>', '#whob,#whom{display:none!important}</style>')
 
 # sincronizare proprie (alt Google Sheet); fără URL → doar pe telefon
-rep("const SYNC='https://script.google.com/macros/s/AKfycbwC_2DV7jhuLYcP5Ui3QScNkrl31Rs3gXP9yOb1g9BnriPfm59cRdDZNj1OoTUEw574/exec',STOK='mp-catalin-ana-2026';",
+rep("const SYNC='',STOK='';",
     "const SYNC=%s,STOK=%s;" % (json.dumps(cfg['url']), json.dumps(cfg['token'])))
 rep("const spush=(k,v)=>{try{fetch(", "const spush=(k,v)=>{if(!SYNC)return;try{fetch(")
 rep("function spull(){try{fetch(", "function spull(){if(!SYNC)return;try{fetch(")
