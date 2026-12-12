@@ -609,7 +609,7 @@ Object.assign(LIFE,{'Tofu simplu':7,'Mărar':4,'Păstârnac':14,'Sfeclă roșie'
 Object.assign(LIFE,{'Albuș de ou, crud':21,'Ardei copti':7,'Ardei rosu':7,'Branza cottage light Pilos':3,'Broccoli, crud':4,'Brânză de vaci slabă (degresată)':3,'Carne tocata de vita slaba (10%)':2,'Cartofi, cruzi':30,'Castraveti murati':30,'Ciuperci champignon, crude':4,'Crema de branza Philadelphia light':5,'Hummus (≈ 250 kcal/100 g)':4,'Iaurt Skyr':6,'Iaurt grecesc 2% Olympus':6,'Kefir 1,5%':4,'Lapte 1,5% (sau fără lactoză 1,5%)':4,'Lipie integrală LIDL (60 g/buc.)':5,'Masline negre':10,'Mozzarella Light Milbona':2,'Măr cu coajă (orice soi)':21,'Ouă întregi, crude':21,'Piept de curcan feliat':4,'Piept de pui fără piele, crud':3,'Pulpe de pui dezosate, fără piele, crude':3,'Somon de crescătorie, file crud':2,'Sos Pesto':7,'Sunca Presata Pui':4});  /* V2 (7 dec) */
 const life=(n,ai)=>LIFE[n]||LIFE_AISLE[ai]||5;
 /* food already at home on 25 Nov 2026 (day -1) */
-const HOME_STOCK={'Iaurt natural 1,5%':400,'Brânză Făgăraș 5,3%':280,'Skyr cu căpșuni':500,'Budincă proteică vanilie':400,'Cartofi dulci':500,'Ardei gras':300,'Morcovi':300};
+const HOME_STOCK={};const FIRST=3;
 const FREEZE=['Carne tocată de curcan','Carne tocată de vită slabă (max 5%)','File de somon','Piept de curcan','Piept de pui','Pulpe de pui dezosate, fără piele','Aripioare de pui','Carne tocată de pui','Piept de rață','Cotlet de porc','Carne de vită (pulpă)'];
 
 /* extras found in the method steps: lemon, garlic as real items; spices and bread as "check you have it" items */
@@ -646,7 +646,7 @@ function plan(ni){const c0=Math.floor(ni/PL)*PL,stock={},N={};let out=null;
  if(c0===0)Object.keys(HOME_STOCK).forEach(n=>stock[n]=[{q:HOME_STOCK[n],exp:-1+(LIFE[n]||5)}]);
  const sum=n=>(stock[n]||[]).reduce((a,x)=>a+x.q,0);
  const take=(n,v)=>{let fz=0;(stock[n]||[]).sort((a,b)=>(b.fz?1:0)-(a.fz?1:0)||a.exp-b.exp);for(const x of stock[n]||[]){const u=Math.min(x.q,v);if(x.fz)fz+=u;x.q-=u;v-=u;}stock[n]=(stock[n]||[]).filter(x=>x.q>0.5);return fz;};
- for(let di=c0;di<=ni;di++){const t=N[di],rows={},ev=[];
+ for(let di=(ni>=FIRST?Math.max(c0,FIRST):c0);di<=ni;di++){const t=N[di],rows={},ev=[];
   Object.keys(stock).forEach(n=>stock[n]=stock[n].filter(x=>x.exp>=di));      // spoiled leftovers are not counted
   if(di===ni){PSTK={};Object.keys(stock).forEach(n=>{const q=stock[n].filter(x=>!x.fz).reduce((a,x)=>a+x.q,0);if(q>0.5)PSTK[n]=q;});}
   Object.keys(t).forEach(n=>{const it=t[n];const b=BUY[n],have=sum(n),hnf=(stock[n]||[]).filter(x=>!x.fz).reduce((a,x)=>a+x.q,0);

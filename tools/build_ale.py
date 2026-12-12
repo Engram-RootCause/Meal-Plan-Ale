@@ -46,6 +46,13 @@ rep("const DD=k=>{const d=DAYS[((k%PL)+PL)%PL],s=SWAPD[k];if(!s)return d;",
     "const DD=k=>{const d0=DAYS[((k%PL)+PL)%PL],x0=new Date(START.getFullYear(),START.getMonth(),START.getDate()+k),d={...d0,name:WDN[x0.getDay()]},s=SWAPD[k];if(!s)return d;")
 rep('for(let k=a;k<Math.max(a+15,39);k++)', 'for(let k=a;k<a+15;k++)')
 
+# 12 dec (comentariu): Ale n-a cumpărat nimic înainte de 12 dec -> fără stoc moștenit de la Cătălin & Ana,
+# iar în primul ciclu stocul (frigider, congelator, resturi) se calculează doar de la prima ei zi
+import re as _re
+s = _re.sub(r"const HOME_STOCK=\{[^;]*\};", "const HOME_STOCK={};const FIRST=3;", s, count=1)
+assert 'const FIRST=3;' in s
+rep(" for(let di=c0;di<=ni;di++){const t=N[di],rows={},ev=[];", " for(let di=(ni>=FIRST?Math.max(c0,FIRST):c0);di<=ni;di++){const t=N[di],rows={},ev=[];")
+
 # o singură persoană: porțiile Anei, fără selectorul 👥
 rep("let who=g('mp-who','both');if(!['both','c','a'].includes(who))who='both';", "let who='a';")
 rep("document.querySelectorAll('#whom button').forEach(b=>b.onclick=()=>{who=b.dataset.w;",
