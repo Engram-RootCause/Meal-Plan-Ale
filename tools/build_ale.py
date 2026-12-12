@@ -77,31 +77,6 @@ s = s.replace("aToday:'Ana azi'", "aToday:'Ale azi'")
 s = s.replace("a:['👤','Ana']", "a:['👤','Ale']")
 s = s.replace('<b>Ana</b>', '<b>Ale</b>')
 
-# pop-up „pune aplicația pe ecranul telefonului” când nu e deschisă de pe ecran (nu în claude.ai, nu pe calculator)
-A2HS = """<div id="a2hs" style="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center">
-<div style="background:var(--card,#fff);color:var(--ink,#1c1c1a);width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:20px 20px 28px;box-shadow:0 -6px 24px rgba(0,0,0,.2);font-size:16px;line-height:1.4">
-<b style="font-size:18px">📲 Pune aplicația pe ecranul telefonului</b>
-<p id="a2t" style="margin:.6em 0 1em"></p>
-<div style="display:flex;gap:10px"><button id="a2ok" style="flex:1;padding:12px;border:0;border-radius:12px;background:var(--c,#2563eb);color:#fff;font-size:16px;font-weight:600">Adaugă</button>
-<button id="a2no" style="flex:1;padding:12px;border:1px solid var(--line,#ddd);border-radius:12px;background:transparent;color:inherit;font-size:16px">Mai târziu</button></div></div></div>
-<script>(function(){try{
-var st=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-var mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-var top=window.top===window;
-var snooze=+(localStorage.getItem('ale-a2hs')||0);
-if(st||!mob||!top||Date.now()<snooze)return;
-var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-var ev=null,el=document.getElementById('a2hs'),t=document.getElementById('a2t'),ok=document.getElementById('a2ok');
-function show(){t.innerHTML=ev?'O deschizi direct de pe ecran, ca pe o aplicație.':ios?'În Safari apasă <b>Partajează</b> (pătratul cu săgeata în sus), apoi <b>Adaugă pe ecranul principal</b>.':'Apasă meniul <b>⋮</b> din colțul browserului, apoi <b>Adaugă pe ecranul de pornire</b> (sau <b>Instalează aplicația</b>).';ok.textContent=ev?'Adaugă':'Am înțeles';el.style.display='flex';}
-function hide(d){el.style.display='none';try{localStorage.setItem('ale-a2hs',String(Date.now()+d*864e5));}catch(e){}}
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;if(el.style.display==='flex')show();});
-window.addEventListener('appinstalled',function(){hide(3650);});
-ok.onclick=function(e){e.stopPropagation();if(ev){var x=ev;ev=null;hide(3);x.prompt();x.userChoice.then(function(c){if(c.outcome==='accepted')hide(3650);});}else hide(3);};
-document.getElementById('a2no').onclick=function(e){e.stopPropagation();hide(3);};el.onclick=function(e){if(e.target===el)hide(3);};
-setTimeout(show,1500);
-}catch(e){}})();</script>
-"""
-rep('</body>', A2HS + '</body>')
 
 s = s.replace('45 kcal fiecare, inclusă în total', '45 kcal, inclusă în total')
 open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(s)
