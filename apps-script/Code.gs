@@ -1,17 +1,16 @@
 /* Meniu & cumpărături – Ale: memoria aplicației (bifele de cumpărături, ce e acasă / în frigider / congelator, gătit).
-   Proiect Apps Script separat; la prima rulare își creează singur Google Sheet-ul „Meniu & cumpărături – Ale (memorie)”. */
+   Proiect Apps Script separat; scrie în Sheet-ul ei (SSID). */
+const SSID = '1nT9sdSEPjWlVJ-xc3EfrX3zGdlgJLUovyCE1S1D9L0o';  /* Sheet-ul de memorie al Alei */
 const TOKEN = 'ale-991fd18e5283d2b9';
 const TABS = [['shop4-', 'Cumpărături, stoc și frigider'], ['cook-', 'Gătit'], ['', 'Galerie și altele']];
 
 function book_() {
-  const pr = PropertiesService.getScriptProperties();
-  let id = pr.getProperty('SSID'), ss = null;
-  if (id) { try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; } }
-  if (!ss) {
-    ss = SpreadsheetApp.create('Meniu & cumpărături – Ale (memorie)');
-    pr.setProperty('SSID', ss.getId());
-    TABS.forEach(([, n], i) => { const sh = i ? ss.insertSheet(n) : ss.getSheets()[0].setName(n); sh.appendRow(['cheie', 'valoare', 'actualizat']); sh.setFrozenRows(1); });
-  }
+  const ss = SpreadsheetApp.openById(SSID);
+  TABS.forEach(([, n], i) => {
+    if (ss.getSheetByName(n)) return;
+    const sh = (i === 0 && ss.getSheets().length === 1 && ss.getSheets()[0].getLastRow() === 0) ? ss.getSheets()[0].setName(n) : ss.insertSheet(n);
+    sh.appendRow(['cheie', 'valoare', 'actualizat']); sh.setFrozenRows(1);
+  });
   return ss;
 }
 function tab_(ss, k) { return ss.getSheetByName(TABS.find(([p]) => k.indexOf(p) === 0)[1]); }
@@ -35,5 +34,5 @@ function doGet(e) {
   return out_(o);
 }
 
-/* rulează o dată din editor (▶ setup) ca să creezi Sheet-ul și să aprobi accesul */
+/* rulează o dată din editor (▶ setup) ca să pregătești taburile și să aprobi accesul */
 function setup() { Logger.log(book_().getUrl()); }

@@ -462,7 +462,7 @@ const tu=(w,pl)=>w;
 const tTitle=id=>R[id].title,tSteps=id=>R[id].steps;
 const dName=n=>n;
 function fmt(v,u,p){if(!v)return '–';if(p){const n=v/p;const q=Math.abs(n-Math.round(n))<.01?Math.round(n):n.toFixed(1);return q+' '+(q==1?U().pc:U().pcs);}return Math.round(v)+' '+u;}
-const SYNC="",STOK="ale-991fd18e5283d2b9";
+const SYNC="https://script.google.com/macros/s/AKfycbynvKsDvWM9-4ikZ7Jj_-VNk7eLbhZUaRd9B7JP78NV0e1HVa4HZ5qUm-DtD4Hff2A8Ig/exec",STOK="ale-991fd18e5283d2b9";
 const spush=(k,v)=>{if(!SYNC)return;try{fetch(SYNC+'?token='+STOK+'&k='+encodeURIComponent(k)+'&v='+encodeURIComponent(v)).catch(()=>{});}catch(e){}};
 function st(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'{}');
  const o=JSON.parse(localStorage.getItem(k)||'{}');localStorage.setItem(k,JSON.stringify(v));
